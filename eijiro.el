@@ -314,20 +314,17 @@
        (point-min)))))
 
 (defun eijiro--build-command (word)
-  "Build shell command line string for searching WORD."
-  (let ((args (append (list eijiro-rg-command)
-                      eijiro-rg-arguments
-                      (list
-                       (format "--max-count=%d" eijiro-rg-max-count)
-                       "--"
-                       (replace-regexp-in-string
-                        "\\^"
-                        "^."
-                        (shell-quote-argument word))
-                       (file-truename eijiro-dictionary)))))
-    (list shell-file-name
-          shell-command-switch
-          (mapconcat 'identity args " "))))
+  "Build command line list for searching WORD."
+  (append (list eijiro-rg-command)
+          eijiro-rg-arguments
+          (list
+           (format "--max-count=%d" eijiro-rg-max-count)
+           "--"
+           (replace-regexp-in-string
+            "\\^"
+            "^."
+            word)
+           (file-truename eijiro-dictionary))))
 
 (defun eijiro--search-sentinel (process event)
   "Handle EVENT for PROCESS."
